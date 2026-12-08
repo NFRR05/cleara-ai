@@ -3,7 +3,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { CARTELLA_ESPERIMENTI, caricaConfig, caricaPreset } from '../config.js';
+import { CARTELLA_ESPERIMENTI, RADICE, caricaConfig, caricaPreset } from '../config.js';
 import { VOTI } from '../tipi.js';
 import type { Esperimento, Risultato, Valutazione, Voto } from '../tipi.js';
 import { percorsoSicuro } from '../util/file.js';
@@ -52,6 +52,16 @@ async function gestisci(req: IncomingMessage, res: ServerResponse): Promise<void
   if (url.pathname === '/favicon.ico') {
     res.writeHead(204);
     res.end();
+    return;
+  }
+
+  // Inter Tight, il carattere del design system Orbita, ospitato in locale (due pesi).
+  const font = url.pathname.match(/^\/font\/inter-tight-(400|600)\.woff2$/);
+  if (req.method === 'GET' && font) {
+    const file = path.join(RADICE, 'node_modules/@fontsource/inter-tight/files', `inter-tight-latin-${font[1]}-normal.woff2`);
+    if (!existsSync(file)) return json(res, 404, { errore: 'Font non trovato: esegui npm install.' });
+    res.writeHead(200, { 'Content-Type': 'font/woff2', 'Cache-Control': 'max-age=86400' });
+    createReadStream(file).pipe(res);
     return;
   }
 

@@ -5,105 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cleara · Revisione</title>
 <style>
+  /* Design system Orbita: Inter Tight in due pesi, palette e forme del brand manual 1.2 */
+  @font-face { font-family: 'Inter Tight'; font-weight: 400; font-style: normal; font-display: swap; src: url(/font/inter-tight-400.woff2) format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-weight: 600; font-style: normal; font-display: swap; src: url(/font/inter-tight-600.woff2) format('woff2'); }
+
   :root {
-    --sfondo: #f6f5f2; --carta: #ffffff; --linea: #dddad3; --testo: #1d1c1a; --tenue: #6b6862;
-    --ok: #1f7a4d; --rifare: #a86a00; --inventato: #b3261e; --fedele: #2f5d8a; --virtuale: #8a5a00;
+    --abisso: #05081A;
+    --nero: #111111;
+    --bianco: #FFFFFF;
+    --bianco-caldo: #F5F5F2;
+    --cobalto: #2F5BFF;
+    --lime: #D7FF3A;
+    --testo-2: #3D3D3A;
+    --note: #6B6B66;
+    --linee: #C9C8C1;
+    --bordo: #E3E2DC;
+    --superfici: #E9E8E2;
+    --nebbia: #E2E9FF;
+    --blu-notte: #142A92;
+    --su-scuro: rgba(245, 245, 242, 0.72);
+    --curva: cubic-bezier(.2, .8, .2, 1);
+    --raggio-bottone: 12px;
+    --raggio-scheda: 20px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--sfondo); color: var(--testo); }
-  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; background: var(--carta); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 2; }
-  header h1 { font-size: 17px; margin: 0 12px 0 0; }
-  header label { color: var(--tenue); font-size: 13px; display: flex; gap: 6px; align-items: center; }
-  select, input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); }
-  #avanzamento { margin-left: auto; color: var(--tenue); font-size: 13px; }
-  main { max-width: 1500px; margin: 0 auto; padding: 16px 20px 40px; }
-  .vuoto { padding: 60px 20px; text-align: center; color: var(--tenue); }
-  .immagini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  figure { margin: 0; background: #111; border-radius: 8px; overflow: hidden; position: relative; min-height: 200px; }
-  figure img { width: 100%; height: 62vh; object-fit: contain; display: block; }
-  figcaption { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
-  .tentativi { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .tentativo { border: 2px solid var(--linea); border-radius: 6px; background: var(--carta); padding: 4px; cursor: pointer; font: inherit; font-size: 12px; text-align: left; }
-  .tentativo img { display: block; width: 120px; height: 80px; object-fit: cover; border-radius: 3px; margin-bottom: 3px; }
-  .tentativo.attivo { border-color: var(--testo); }
-  .pannello { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 14px; }
-  .scheda { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 14px 16px; }
-  .scheda dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
-  .scheda dt { color: var(--tenue); }
-  .scheda dd { margin: 0; }
-  .etichetta { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; color: #fff; margin-left: 6px; }
-  .etichetta.fedele { background: var(--fedele); }
-  .etichetta.virtuale { background: var(--virtuale); }
-  .esito-si { color: var(--ok); font-weight: 600; }
-  .esito-no { color: var(--inventato); font-weight: 600; }
-  .voti { display: grid; gap: 8px; }
-  .voti button[data-voto] { font: inherit; font-weight: 600; padding: 12px; border-radius: 8px; border: 2px solid transparent; color: #fff; cursor: pointer; text-align: left; }
-  .voti button[data-voto] kbd { float: right; background: rgba(255,255,255,.25); border-radius: 4px; padding: 0 6px; font: 12px/1.6 ui-monospace, monospace; }
-  .voti button.ok { background: var(--ok); }
-  .voti button.rifare { background: var(--rifare); }
-  .voti button.inventato { background: var(--inventato); }
-  .voti button.scelto { border-color: var(--testo); box-shadow: 0 0 0 2px var(--carta) inset; }
-  .voti .attuale { color: var(--tenue); font-size: 13px; }
-  .navigazione { display: flex; gap: 8px; margin-top: 8px; }
-  .navigazione button { flex: 1; font: inherit; color: var(--testo); padding: 8px; border-radius: 6px; border: 1px solid var(--linea); background: var(--carta); cursor: pointer; }
-  #nota { width: 100%; }
-  #errore { color: var(--inventato); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font: 400 16px/1.5 'Inter Tight', Arial, sans-serif; background: var(--bianco-caldo); color: var(--nero); }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+  :focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
+
+  /* Testata */
+  header { position: sticky; top: 0; z-index: 5; background: var(--abisso); color: var(--bianco-caldo); }
+  .testata { max-width: 1500px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  .marchio { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .marchio h1 { font-size: 24px; letter-spacing: -0.03em; }
+  .marchio span { color: var(--su-scuro); font-size: 16px; }
+  .campo { display: flex; align-items: center; gap: 8px; color: var(--su-scuro); font-size: 14px; }
+  select, input[type=text] {
+    font: inherit; font-size: 15px; color: var(--nero); background: var(--bianco);
+    height: 40px; padding: 0 12px; border: 1px solid var(--linee); border-radius: var(--raggio-bottone);
+    transition: border-color .4s ease;
+  }
+  header select { border-color: transparent; background: var(--bianco-caldo); }
+  select:hover, input[type=text]:hover { border-color: var(--note); }
+  input[type=text]:focus { border-color: var(--cobalto); outline: none; }
+  .avanzamento { min-width: 190px; font-size: 14px; color: var(--su-scuro); }
+  .avanzamento strong { color: var(--bianco-caldo); font-weight: 600; }
+  .barra { height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(245, 245, 242, 0.14); overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: var(--lime); transition: width .7s var(--curva); }
+
+  main { max-width: 1500px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 40px) 64px; }
+  .avviso { margin: 0 0 16px; padding: 14px 18px; border-radius: var(--raggio-bottone); background: var(--abisso); color: var(--bianco-caldo); }
+  .vuoto { padding: 96px 0; max-width: 720px; }
+  .vuoto h2 { font-size: clamp(32px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
+  .vuoto p { color: var(--testo-2); font-size: 18px; margin: 12px 0 0; }
+
+  /* Immagini */
+  .immagini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure { margin: 0; position: relative; background: var(--abisso); border-radius: var(--raggio-scheda); overflow: hidden; }
+  figure img { display: block; width: 100%; height: 62vh; min-height: 260px; object-fit: contain; transition: opacity .45s ease; }
+  figure img.carica { opacity: 0; }
+  figcaption { position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: 8px; background: var(--bianco-caldo); color: var(--nero); font-size: 14px; font-weight: 600; }
+
+  .tentativi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .tentativo {
+    font: inherit; font-size: 13px; text-align: left; color: var(--testo-2); cursor: pointer;
+    padding: 6px; background: var(--bianco); border: 2px solid var(--bordo); border-radius: var(--raggio-bottone);
+    transition: border-color .4s ease;
+  }
+  .tentativo:hover { border-color: var(--linee); }
+  .tentativo.attivo { border-color: var(--cobalto); }
+  .tentativo img { display: block; width: 128px; height: 84px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
+
+  /* Schede */
+  .pannello { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+  .scheda { background: var(--bianco); border: 1px solid var(--bordo); border-radius: var(--raggio-scheda); padding: 24px; }
+  .scheda h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 18px; word-break: break-word; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+  dt { color: var(--note); font-size: 14px; padding-top: 2px; }
+  dd { margin: 0; }
+  .pastiglia { display: inline-block; padding: 2px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-right: 8px; }
+  .pastiglia.si { background: var(--lime); color: var(--nero); }
+  .pastiglia.no { background: var(--abisso); color: var(--bianco-caldo); }
+  .pastiglia.fedele { background: var(--nebbia); color: var(--blu-notte); }
+  .pastiglia.virtuale { background: var(--cobalto); color: var(--bianco-caldo); }
+  .motivo { color: var(--testo-2); }
+
+  /* Bottoni Orbita: 48 px, Semibold 17, raggio 12, in hover il testo scorre in su e il fondo passa al cobalto */
+  .btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 48px; padding: 0 20px; border-radius: var(--raggio-bottone); border: 1.5px solid transparent;
+    font: 600 17px/1 'Inter Tight', Arial, sans-serif; cursor: pointer; text-align: left;
+    transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--cobalto); color: var(--bianco-caldo); border-color: var(--cobalto); }
+  .btn.lime { background: var(--lime); color: var(--nero); }
+  .btn.abisso { background: var(--abisso); color: var(--bianco-caldo); }
+  .btn.chiaro { background: var(--bianco); color: var(--nero); border-color: var(--nero); }
+  .btn.lime:hover, .btn.abisso:hover, .btn.chiaro:hover,
+  .btn.lime:focus-visible, .btn.abisso:focus-visible, .btn.chiaro:focus-visible { background: var(--cobalto); color: var(--bianco-caldo); border-color: var(--cobalto); }
+  .btn.scelto { box-shadow: 0 0 0 3px var(--bianco), 0 0 0 5px var(--cobalto); }
+  .btn kbd { font: 600 13px/1 'Inter Tight', Arial, sans-serif; padding: 4px 7px; border-radius: 6px; background: rgba(17, 17, 17, 0.08); }
+  .btn.abisso kbd, .btn:hover kbd, .btn:focus-visible kbd { background: rgba(245, 245, 242, 0.18); }
+  .btn:disabled { opacity: .4; cursor: default; pointer-events: none; }
+
+  /* Testo che scorre: ogni lettera sale, con un piccolo ritardo dopo la precedente */
+  .rotola { display: inline-flex; overflow: hidden; height: 1.2em; line-height: 1.2; }
+  .rotola span { display: inline-block; text-shadow: 0 1.2em currentColor; transition: transform .55s var(--curva); transition-delay: calc(var(--i) * 12ms); }
+  .btn:hover .rotola span, .btn:focus-visible .rotola span { transform: translateY(-1.2em); }
+
+  .voti { display: grid; gap: 10px; align-content: start; }
+  .voti .btn { width: 100%; }
+  #nota { width: 100%; height: 48px; margin-top: 4px; }
+  .stato-voto { color: var(--note); font-size: 14px; min-height: 21px; }
+  .navigazione { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .navigazione .btn { justify-content: center; }
+  .tasti { color: var(--note); font-size: 13px; margin: 2px 0 0; }
+
+  /* Entrata di ogni nuova foto */
+  .entra { animation: entra .6s var(--curva) both; }
+  .entra.secondo { animation-delay: 60ms; }
+  @keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
   @media (max-width: 900px) {
     .immagini, .pannello { grid-template-columns: 1fr; }
-    figure img { height: 40vh; }
+    figure img { height: 42vh; }
+    #scheda-voti { order: -1; }
+    .campo { width: 100%; }
+    .campo select { flex: 1; }
+    .avanzamento { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .btn:hover .rotola span, .btn:focus-visible .rotola span { transform: none; }
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>Cleara · Revisione</h1>
-  <label>Esperimento <select id="esperimento"></select></label>
-  <label>Mostra
-    <select id="filtro">
-      <option value="da-valutare">Da valutare</option>
-      <option value="tutti">Tutti</option>
-      <option value="ok">Solo OK</option>
-      <option value="rifare">Solo da rifare</option>
-      <option value="inventato">Solo inventati</option>
-    </select>
-  </label>
-  <label>Preset <select id="preset"></select></label>
-  <span id="avanzamento"></span>
+  <div class="testata">
+    <div class="marchio"><h1>Cleara</h1><span>Revisione</span></div>
+    <label class="campo">Esperimento <select id="esperimento"></select></label>
+    <label class="campo">Mostra
+      <select id="filtro">
+        <option value="da-valutare">Da valutare</option>
+        <option value="tutti">Tutti</option>
+        <option value="ok">Solo OK</option>
+        <option value="rifare">Solo da rifare</option>
+        <option value="inventato">Solo inventati</option>
+      </select>
+    </label>
+    <label class="campo">Preset <select id="preset"></select></label>
+    <div class="avanzamento" aria-live="polite">
+      <span id="avanzamento"></span>
+      <div class="barra" aria-hidden="true"><div id="barra"></div></div>
+    </div>
+  </div>
 </header>
 
 <main>
-  <p id="errore" hidden></p>
-  <div id="vuoto" class="vuoto" hidden></div>
+  <p id="errore" class="avviso" role="alert" hidden></p>
+  <div id="vuoto" class="vuoto" hidden><h2 id="vuoto-titolo"></h2><p id="vuoto-testo"></p></div>
+
   <section id="vista" hidden>
-    <div class="immagini">
+    <div class="immagini" id="blocco-immagini">
       <figure><img id="img-originale" alt="Foto originale"><figcaption>Originale</figcaption></figure>
       <figure><img id="img-risultato" alt="Risultato"><figcaption id="didascalia-risultato">Risultato</figcaption></figure>
     </div>
     <div id="tentativi" class="tentativi"></div>
 
     <div class="pannello">
-      <div class="scheda">
+      <div class="scheda" id="scheda-info">
+        <h2 id="i-titolo"></h2>
         <dl>
-          <dt>Foto</dt><dd id="i-foto"></dd>
           <dt>Stanza</dt><dd id="i-stanza"></dd>
           <dt>Preset</dt><dd id="i-preset"></dd>
           <dt>Modello</dt><dd id="i-modello"></dd>
           <dt>Controllo automatico</dt><dd id="i-esito"></dd>
           <dt>Struttura</dt><dd id="i-struttura"></dd>
           <dt>Giudice AI</dt><dd id="i-giudice"></dd>
-          <dt>Tentativi · costo</dt><dd id="i-costo"></dd>
+          <dt>Tentativi e costo</dt><dd id="i-costo"></dd>
         </dl>
       </div>
-      <div class="scheda voti">
-        <button class="ok" data-voto="ok">OK, pubblicabile <kbd>1</kbd></button>
-        <button class="rifare" data-voto="rifare">Da rifare (brutta o poco migliorata) <kbd>2</kbd></button>
-        <button class="inventato" data-voto="inventato">Ha inventato o tolto qualcosa <kbd>3</kbd></button>
-        <input id="nota" type="text" maxlength="500" placeholder="Nota (facoltativa), poi scegli un voto">
-        <div class="attuale" id="voto-attuale"></div>
+      <div class="scheda voti" id="scheda-voti">
+        <button class="btn lime" data-voto="ok" data-testo="OK, pubblicabile"><kbd>1</kbd></button>
+        <button class="btn chiaro" data-voto="rifare" data-testo="Da rifare"><kbd>2</kbd></button>
+        <button class="btn abisso" data-voto="inventato" data-testo="Ha inventato o tolto qualcosa"><kbd>3</kbd></button>
+        <input id="nota" type="text" maxlength="500" placeholder="Nota facoltativa, poi scegli un voto" aria-label="Nota sulla foto">
+        <div class="stato-voto" id="voto-attuale"></div>
         <div class="navigazione">
-          <button id="precedente">← Precedente</button>
-          <button id="successivo">Successivo →</button>
+          <button class="btn chiaro" id="precedente" data-testo="Precedente"></button>
+          <button class="btn chiaro" id="successivo" data-testo="Successivo"></button>
         </div>
+        <p class="tasti">Tasti: 1, 2 e 3 per votare, frecce sinistra e destra per scorrere.</p>
       </div>
     </div>
   </section>
@@ -111,8 +205,25 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const NOMI_VOTO = { ok: 'OK', rifare: 'Da rifare', inventato: 'Ha inventato qualcosa' };
+const NOMI_VOTO = { ok: 'OK', rifare: 'Da rifare', inventato: 'Ha inventato o tolto qualcosa' };
 const stato = { esperimento: '', risultati: [], valutazioni: {}, nomiPreset: {}, lista: [], indice: 0, file: null };
+
+/* Il testo dei bottoni diventa una fila di lettere che scorrono in su in hover */
+function preparaBottone(btn) {
+  const testo = btn.dataset.testo;
+  const riga = document.createElement('span');
+  riga.className = 'rotola';
+  riga.setAttribute('aria-hidden', 'true');
+  [...testo].forEach((c, i) => {
+    const s = document.createElement('span');
+    s.textContent = c === ' ' ? ' ' : c;
+    s.style.setProperty('--i', i);
+    riga.append(s);
+  });
+  btn.prepend(riga);
+  btn.setAttribute('aria-label', testo);
+}
+document.querySelectorAll('.btn[data-testo]').forEach(preparaBottone);
 
 function mostraErrore(testo) {
   $('errore').hidden = !testo;
@@ -126,13 +237,18 @@ async function chiedi(url, opzioni) {
   return dati;
 }
 
+function vuoto(titolo, testo) {
+  $('vista').hidden = true;
+  $('vuoto').hidden = false;
+  $('vuoto-titolo').textContent = titolo;
+  $('vuoto-testo').textContent = testo || '';
+}
+
 async function caricaEsperimenti() {
   const nomi = await chiedi('/api/esperimenti');
-  const sel = $('esperimento');
-  sel.replaceChildren(...nomi.map((n) => new Option(n, n)));
+  $('esperimento').replaceChildren(...nomi.map((n) => new Option(n, n)));
   if (!nomi.length) {
-    $('vuoto').hidden = false;
-    $('vuoto').textContent = 'Nessun esperimento. Lancia prima: npm run banco';
+    vuoto('Nessun esperimento.', 'Lancia prima il banco: npm run banco');
     return;
   }
   stato.esperimento = nomi[0];
@@ -144,8 +260,8 @@ async function caricaRisultati() {
   stato.risultati = dati.risultati;
   stato.valutazioni = dati.valutazioni;
   stato.nomiPreset = dati.nomiPreset;
-  const presetPresenti = [...new Set(dati.risultati.map((r) => r.preset))];
-  $('preset').replaceChildren(new Option('Tutti', 'tutti'), ...presetPresenti.map((p) => new Option(dati.nomiPreset[p] || p, p)));
+  const presenti = [...new Set(dati.risultati.map((r) => r.preset))];
+  $('preset').replaceChildren(new Option('Tutti', 'tutti'), ...presenti.map((p) => new Option(dati.nomiPreset[p] || p, p)));
   filtra(0);
 }
 
@@ -160,82 +276,116 @@ function filtra(indice) {
     return v && v.voto === filtro;
   });
   stato.indice = Math.max(0, Math.min(indice, stato.lista.length - 1));
-  mostra();
+  mostra(true);
 }
 
 function urlOutput(file) {
   return `/output?esperimento=${encodeURIComponent(stato.esperimento)}&file=${encodeURIComponent(file)}`;
 }
 
-function mostra() {
+function caricaImmagine(img, src) {
+  if (!src) { img.removeAttribute('src'); return; }
+  if (img.getAttribute('src') === src) return;
+  img.classList.add('carica');
+  img.onload = img.onerror = () => img.classList.remove('carica');
+  img.src = src;
+}
+
+function animaEntrata() {
+  ['blocco-immagini', 'scheda-info', 'scheda-voti'].forEach((id, i) => {
+    const el = $(id);
+    el.classList.remove('entra', 'secondo');
+    void el.offsetWidth;
+    el.classList.add('entra');
+    if (i > 0) el.classList.add('secondo');
+  });
+}
+
+function aggiornaAvanzamento() {
   const valutati = stato.risultati.filter((r) => stato.valutazioni[r.id]).length;
-  $('avanzamento').textContent = `${valutati} / ${stato.risultati.length} valutati`;
+  const totale = stato.risultati.length;
+  $('avanzamento').replaceChildren();
+  const forte = document.createElement('strong');
+  forte.textContent = `${valutati} di ${totale}`;
+  $('avanzamento').append(forte, ' valutate');
+  $('barra').style.width = totale ? `${(valutati / totale) * 100}%` : '0';
+}
+
+function mostra(nuova) {
+  aggiornaAvanzamento();
   const r = stato.lista[stato.indice];
-  $('vista').hidden = !r;
-  $('vuoto').hidden = Boolean(r);
   if (!r) {
-    $('vuoto').textContent = stato.risultati.length ? 'Niente da mostrare con questi filtri. Tutto valutato?' : 'Questo esperimento non ha ancora risultati.';
+    if (stato.risultati.length) vuoto('Niente da mostrare.', 'Con questi filtri non resta nessuna foto. Prova “Tutti”.');
+    else vuoto('Ancora nessun risultato.', 'Questo esperimento non ha risultati da valutare.');
     return;
   }
+  $('vuoto').hidden = true;
+  $('vista').hidden = false;
+  if (nuova !== false) animaEntrata();
   stato.file = r.fileFinale || null;
 
-  $('img-originale').src = `/originale?esperimento=${encodeURIComponent(stato.esperimento)}&file=${encodeURIComponent(r.foto)}`;
+  caricaImmagine($('img-originale'), `/originale?esperimento=${encodeURIComponent(stato.esperimento)}&file=${encodeURIComponent(r.foto)}`);
   mostraTentativo(r);
 
-  $('i-foto').textContent = `${r.foto}  (${stato.indice + 1} di ${stato.lista.length})`;
-  $('i-stanza').textContent = r.stanza === 'auto' ? 'riconosciuta dal modello' : r.stanza;
-  $('i-preset').textContent = stato.nomiPreset[r.preset] || r.preset;
-  const etichetta = document.createElement('span');
-  etichetta.className = `etichetta ${r.modalita}`;
-  etichetta.textContent = r.modalita === 'fedele' ? 'miglioramento fedele' : 'visualizzazione virtuale';
-  $('i-preset').append(etichetta);
-  $('i-modello').textContent = `${r.modello} · canale ${r.canale}`;
+  $('i-titolo').textContent = r.foto;
+  $('i-stanza').textContent = r.stanza === 'auto' ? 'Riconosciuta dal modello' : r.stanza;
+  const modalita = document.createElement('span');
+  modalita.className = `pastiglia ${r.modalita}`;
+  modalita.textContent = r.modalita === 'fedele' ? 'Miglioramento fedele' : 'Visualizzazione virtuale';
+  $('i-preset').replaceChildren(modalita, stato.nomiPreset[r.preset] || r.preset);
+  $('i-modello').textContent = `${r.modello} · canale ${r.canale} · foto ${stato.indice + 1} di ${stato.lista.length}`;
 
   const costo = r.tentativi.reduce((s, t) => s + (t.costoUsd || 0), 0);
   $('i-costo').textContent = `${r.tentativi.filter((t) => t.numero > 0).length} · ${costo.toFixed(3)} $`;
 
   const v = stato.valutazioni[r.id];
-  document.querySelectorAll('.voti button[data-voto]').forEach((b) => b.classList.toggle('scelto', Boolean(v && v.voto === b.dataset.voto)));
-  $('voto-attuale').textContent = v ? `Valutazione attuale: ${NOMI_VOTO[v.voto]}${v.nota ? ` · "${v.nota}"` : ''}` : 'Non ancora valutata';
+  document.querySelectorAll('.voti .btn[data-voto]').forEach((b) => {
+    const scelto = Boolean(v && v.voto === b.dataset.voto);
+    b.classList.toggle('scelto', scelto);
+    b.setAttribute('aria-pressed', String(scelto));
+  });
+  $('voto-attuale').textContent = v ? `Valutata: ${NOMI_VOTO[v.voto]}${v.nota ? ` · “${v.nota}”` : ''}` : 'Non ancora valutata';
   $('nota').value = v && v.nota ? v.nota : '';
+  $('precedente').disabled = stato.indice === 0;
+  $('successivo').disabled = stato.indice >= stato.lista.length - 1;
 }
 
 function mostraTentativo(r) {
   const t = r.tentativi.find((x) => x.file === stato.file) || r.tentativi[r.tentativi.length - 1] || {};
-  if (stato.file) {
-    $('img-risultato').src = urlOutput(stato.file);
-  } else {
-    $('img-risultato').removeAttribute('src');
-  }
+  caricaImmagine($('img-risultato'), stato.file ? urlOutput(stato.file) : null);
   $('didascalia-risultato').textContent = t.numero ? `Risultato · tentativo ${t.numero}` : 'Nessun risultato';
 
-  const esito = $('i-esito');
-  esito.replaceChildren();
-  const s = document.createElement('span');
+  const pill = document.createElement('span');
+  const motivo = document.createElement('span');
+  motivo.className = 'motivo';
   if (t.errore) {
-    s.className = 'esito-no';
-    s.textContent = `Errore: ${t.errore}`;
+    pill.className = 'pastiglia no';
+    pill.textContent = 'Errore';
+    motivo.textContent = t.errore;
   } else {
-    s.className = t.superato ? 'esito-si' : 'esito-no';
-    s.textContent = t.superato ? 'Superato' : `Scartato · ${t.motivoScarto || ''}`;
+    pill.className = `pastiglia ${t.superato ? 'si' : 'no'}`;
+    pill.textContent = t.superato ? 'Superato' : 'Scartato';
+    motivo.textContent = t.superato ? '' : t.motivoScarto || '';
   }
-  esito.append(s);
+  $('i-esito').replaceChildren(pill, motivo);
+
   const pc = (x) => `${Math.round(x * 100)}%`;
   $('i-struttura').textContent = t.contorniNuovi !== undefined
-    ? `contorni nuovi ${pc(t.contorniNuovi)} · spariti ${pc(t.contorniSpariti)} · somiglianza ${pc(t.punteggioStruttura)}`
+    ? `Contorni nuovi ${pc(t.contorniNuovi)} · spariti ${pc(t.contorniSpariti)} · somiglianza ${pc(t.punteggioStruttura)}`
     : '–';
-  $('i-giudice').textContent = t.giudizio ? `${t.giudizio.fuoriRegole ? 'Fuori regole' : 'Nelle regole'} · ${t.giudizio.motivo}` : 'non usato';
+  $('i-giudice').textContent = t.giudizio ? `${t.giudizio.fuoriRegole ? 'Fuori regole' : 'Nelle regole'} · ${t.giudizio.motivo}` : 'Non usato';
 
-  const contenitore = $('tentativi');
   const conFile = r.tentativi.filter((x) => x.file);
-  contenitore.replaceChildren(...(conFile.length > 1 ? conFile.map((x) => {
+  $('tentativi').replaceChildren(...(conFile.length > 1 ? conFile.map((x) => {
     const b = document.createElement('button');
     b.className = `tentativo${x.file === stato.file ? ' attivo' : ''}`;
+    b.setAttribute('aria-pressed', String(x.file === stato.file));
     const img = document.createElement('img');
     img.src = urlOutput(x.file);
     img.alt = `Tentativo ${x.numero}`;
     const testo = document.createElement('div');
-    testo.textContent = `T${x.numero} · ${x.superato ? 'superato' : 'scartato'} · nuovi ${x.contorniNuovi !== undefined ? Math.round(x.contorniNuovi * 100) + '%' : '–'}`;
+    const nuovi = x.contorniNuovi !== undefined ? ` · nuovi ${Math.round(x.contorniNuovi * 100)}%` : '';
+    testo.textContent = `Tentativo ${x.numero} · ${x.superato ? 'superato' : 'scartato'}${nuovi}`;
     b.append(img, testo);
     b.onclick = () => { stato.file = x.file; mostraTentativo(r); };
     return b;
@@ -253,19 +403,22 @@ async function vota(voto) {
     });
     stato.valutazioni[r.id] = v;
     mostraErrore('');
-    // Con il filtro "Da valutare" la foto esce dalla lista: si resta sullo stesso indice, che ora è la successiva.
+    // Con il filtro "Da valutare" la foto esce dalla lista: lo stesso indice ora è la foto successiva.
     filtra($('filtro').value === 'da-valutare' ? stato.indice : stato.indice + 1);
   } catch (e) {
     mostraErrore(`Voto non salvato: ${e.message}`);
   }
 }
 
-document.querySelectorAll('.voti button[data-voto]').forEach((b) => { b.onclick = () => vota(b.dataset.voto); });
-$('precedente').onclick = () => { if (stato.indice > 0) { stato.indice--; mostra(); } };
-$('successivo').onclick = () => { if (stato.indice < stato.lista.length - 1) { stato.indice++; mostra(); } };
+document.querySelectorAll('.voti .btn[data-voto]').forEach((b) => { b.onclick = () => vota(b.dataset.voto); });
+$('precedente').onclick = () => { if (stato.indice > 0) { stato.indice--; mostra(true); } };
+$('successivo').onclick = () => { if (stato.indice < stato.lista.length - 1) { stato.indice++; mostra(true); } };
 $('filtro').onchange = () => filtra(0);
 $('preset').onchange = () => filtra(0);
-$('esperimento').onchange = async (e) => { stato.esperimento = e.target.value; await caricaRisultati().catch((err) => mostraErrore(err.message)); };
+$('esperimento').onchange = async (e) => {
+  stato.esperimento = e.target.value;
+  await caricaRisultati().catch((err) => mostraErrore(err.message));
+};
 
 document.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;

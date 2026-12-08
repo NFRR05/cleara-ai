@@ -142,6 +142,8 @@ Se un controllo fallisce si riprova, fino a `--tentativi`. Le soglie sono una pr
 
 Con 1.500 risultati conviene dividersi il lavoro tra più persone, per preset.
 
+La pagina segue il design system Orbita (brand manual 1.2): Inter Tight in due pesi ospitato in locale, palette abisso, nero, bianchi, cobalto e lime, bottoni da 48 px con raggio 12 e testo che scorre in su in hover, schede con raggio 20. Le animazioni si spengono se il sistema chiede di ridurre il movimento.
+
 ## Il report
 
 `npm run report` dà, per ogni preset:
