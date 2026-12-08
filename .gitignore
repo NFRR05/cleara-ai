@@ -1,0 +1,10 @@
+node_modules/
+.env
+
+# Foto dei clienti e risultati: non vanno mai su GitHub
+foto/
+foto-esempio/
+data/
+
+.DS_Store
+*.log
