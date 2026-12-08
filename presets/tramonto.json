@@ -1,0 +1,14 @@
+{
+  "id": "tramonto",
+  "nome": "Tramonto (virtuale)",
+  "modalita": "virtuale",
+  "crediti": 2,
+  "descrizione": "Da giorno a tramonto per le foto esterne. È una visualizzazione: va sempre etichettata.",
+  "istruzioni": "Turn this daytime exterior photo into a dusk shot: deep blue sky with a soft warm glow near the horizon, interior lights glowing warmly through the existing windows. Do not change the building, the landscaping, the view or the surroundings.",
+  "stanze": [
+    "esterno",
+    "vista"
+  ],
+  "maxContorniNuovi": 0.35,
+  "maxContorniSpariti": 0.6
+}

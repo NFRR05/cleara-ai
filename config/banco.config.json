@@ -1,0 +1,46 @@
+{
+  "_nota": "Costi in dollari per immagine: sono stime da aggiornare con il listino Vertex AI. La spesa vera è nella console di fatturazione Google.",
+  "budgetUsd": 250,
+  "cambioUsdEur": 0.9,
+  "margineObiettivo": 0.5,
+  "valoreCreditoEur": {
+    "host": 0.095,
+    "pro": 0.082,
+    "studio": 0.072
+  },
+  "porta": 4173,
+  "brand": null,
+  "modelli": {
+    "mock": {
+      "fornitore": "mock",
+      "descrizione": "Modello finto: schiarisce la foto e ogni tanto 'inventa' un oggetto. Costo zero, per provare il flusso.",
+      "costoStimatoUsd": 0,
+      "probabilitaErrore": 0.25
+    },
+    "flux-klein": {
+      "fornitore": "cloudflare",
+      "descrizione": "FLUX.2 klein 9B su Cloudflare Workers AI: quota gratuita di circa 6 modifiche al giorno.",
+      "idModello": "@cf/black-forest-labs/flux-2-klein-9b",
+      "costoStimatoUsd": 0
+    },
+    "nb2": {
+      "fornitore": "vertex",
+      "descrizione": "Nano Banana 2 (Gemini 3.1 Flash Image) su Vertex AI.",
+      "idModello": "gemini-3.1-flash-image",
+      "costoStimatoUsd": 0.08,
+      "dimensioneImmagine": "1K"
+    },
+    "nb-pro": {
+      "fornitore": "vertex",
+      "descrizione": "Nano Banana Pro (Gemini 3 Pro Image) su Vertex AI.",
+      "idModello": "gemini-3-pro-image",
+      "costoStimatoUsd": 0.134,
+      "dimensioneImmagine": "2K"
+    }
+  },
+  "giudice": {
+    "_nota": "Modello di testo che confronta originale e risultato. Se Google lo ritira, cambia qui l'ID.",
+    "idModello": "gemini-2.5-flash",
+    "costoStimatoUsd": 0.002
+  }
+}

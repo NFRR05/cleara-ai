@@ -1,0 +1,10 @@
+{
+  "id": "atmosfera-invernale",
+  "nome": "Atmosfera invernale",
+  "modalita": "fedele",
+  "crediti": 1,
+  "descrizione": "Stagione fedele: solo colore e luce più caldi e accoglienti, senza aggiungere nulla.",
+  "istruzioni": "Adjust only color grading and light to a cozy winter mood: slightly warmer interior light, a soft glow from lamps that are already switched on in the photo, gentle contrast. Do not add decorations, snow, candles, fireplaces, blankets or any other object.",
+  "maxContorniNuovi": 0.2,
+  "maxContorniSpariti": 0.45
+}

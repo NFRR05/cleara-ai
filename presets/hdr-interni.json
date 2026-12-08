@@ -1,0 +1,10 @@
+{
+  "id": "hdr-interni",
+  "nome": "HDR interni",
+  "modalita": "fedele",
+  "crediti": 1,
+  "descrizione": "Look HDR naturale da foto immobiliare: interni e finestre ben esposti insieme.",
+  "istruzioni": "Apply a natural real-estate HDR look: balanced exposure between the interior and the windows, crisp but not oversharpened detail, no halos, no oversaturated colors.",
+  "maxContorniNuovi": 0.2,
+  "maxContorniSpariti": 0.45
+}

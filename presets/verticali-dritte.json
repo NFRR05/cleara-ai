@@ -1,0 +1,10 @@
+{
+  "id": "verticali-dritte",
+  "nome": "Verticali dritte",
+  "modalita": "fedele",
+  "crediti": 1,
+  "descrizione": "Corregge la prospettiva: pareti, porte e finestre perfettamente verticali.",
+  "istruzioni": "Correct the perspective so that vertical lines (walls, door frames, window frames, cabinet edges) are perfectly vertical, as if the photo had been taken with a shift lens at chest height. Crop as little as possible and never stretch or distort objects.",
+  "maxContorniNuovi": 0.45,
+  "maxContorniSpariti": 0.6
+}

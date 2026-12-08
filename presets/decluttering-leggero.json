@@ -1,0 +1,10 @@
+{
+  "id": "decluttering-leggero",
+  "nome": "Decluttering leggero",
+  "modalita": "fedele",
+  "crediti": 2,
+  "descrizione": "Toglie solo il disordine temporaneo: oggetti personali, cavi, bottiglie, asciugamani lasciati in giro.",
+  "istruzioni": "Remove only small temporary clutter: personal items, cables, bottles, towels left lying around, papers and toiletries. Fill the cleared areas so they match the surrounding surfaces. Do not remove furniture, fixtures, appliances, decorations that belong to the furnished space, or any defect of the property.",
+  "maxContorniNuovi": 0.2,
+  "maxContorniSpariti": 0.6
+}

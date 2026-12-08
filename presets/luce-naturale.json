@@ -1,0 +1,10 @@
+{
+  "id": "luce-naturale",
+  "nome": "Luce naturale",
+  "modalita": "fedele",
+  "crediti": 1,
+  "descrizione": "Esposizione e bilanciamento del bianco come con luce del giorno morbida.",
+  "istruzioni": "Correct exposure and white balance so the room looks evenly lit by soft natural daylight. Gently lift the shadows, keep highlights from clipping and recover the detail visible through the windows. Keep colors true to the real materials.",
+  "maxContorniNuovi": 0.2,
+  "maxContorniSpariti": 0.45
+}

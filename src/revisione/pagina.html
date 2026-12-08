@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleara · Revisione</title>
+<style>
+  :root {
+    --sfondo: #f6f5f2; --carta: #ffffff; --linea: #dddad3; --testo: #1d1c1a; --tenue: #6b6862;
+    --ok: #1f7a4d; --rifare: #a86a00; --inventato: #b3261e; --fedele: #2f5d8a; --virtuale: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--sfondo); color: var(--testo); }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; background: var(--carta); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 17px; margin: 0 12px 0 0; }
+  header label { color: var(--tenue); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  select, input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); }
+  #avanzamento { margin-left: auto; color: var(--tenue); font-size: 13px; }
+  main { max-width: 1500px; margin: 0 auto; padding: 16px 20px 40px; }
+  .vuoto { padding: 60px 20px; text-align: center; color: var(--tenue); }
+  .immagini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  figure { margin: 0; background: #111; border-radius: 8px; overflow: hidden; position: relative; min-height: 200px; }
+  figure img { width: 100%; height: 62vh; object-fit: contain; display: block; }
+  figcaption { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
+  .tentativi { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .tentativo { border: 2px solid var(--linea); border-radius: 6px; background: var(--carta); padding: 4px; cursor: pointer; font: inherit; font-size: 12px; text-align: left; }
+  .tentativo img { display: block; width: 120px; height: 80px; object-fit: cover; border-radius: 3px; margin-bottom: 3px; }
+  .tentativo.attivo { border-color: var(--testo); }
+  .pannello { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 14px; }
+  .scheda { background: var(--carta); border: 1px solid var(--linea); border-radius: 8px; padding: 14px 16px; }
+  .scheda dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  .scheda dt { color: var(--tenue); }
+  .scheda dd { margin: 0; }
+  .etichetta { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; color: #fff; margin-left: 6px; }
+  .etichetta.fedele { background: var(--fedele); }
+  .etichetta.virtuale { background: var(--virtuale); }
+  .esito-si { color: var(--ok); font-weight: 600; }
+  .esito-no { color: var(--inventato); font-weight: 600; }
+  .voti { display: grid; gap: 8px; }
+  .voti button[data-voto] { font: inherit; font-weight: 600; padding: 12px; border-radius: 8px; border: 2px solid transparent; color: #fff; cursor: pointer; text-align: left; }
+  .voti button[data-voto] kbd { float: right; background: rgba(255,255,255,.25); border-radius: 4px; padding: 0 6px; font: 12px/1.6 ui-monospace, monospace; }
+  .voti button.ok { background: var(--ok); }
+  .voti button.rifare { background: var(--rifare); }
+  .voti button.inventato { background: var(--inventato); }
+  .voti button.scelto { border-color: var(--testo); box-shadow: 0 0 0 2px var(--carta) inset; }
+  .voti .attuale { color: var(--tenue); font-size: 13px; }
+  .navigazione { display: flex; gap: 8px; margin-top: 8px; }
+  .navigazione button { flex: 1; font: inherit; color: var(--testo); padding: 8px; border-radius: 6px; border: 1px solid var(--linea); background: var(--carta); cursor: pointer; }
+  #nota { width: 100%; }
+  #errore { color: var(--inventato); }
+  @media (max-width: 900px) {
+    .immagini, .pannello { grid-template-columns: 1fr; }
+    figure img { height: 40vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cleara · Revisione</h1>
+  <label>Esperimento <select id="esperimento"></select></label>
+  <label>Mostra
+    <select id="filtro">
+      <option value="da-valutare">Da valutare</option>
+      <option value="tutti">Tutti</option>
+      <option value="ok">Solo OK</option>
+      <option value="rifare">Solo da rifare</option>
+      <option value="inventato">Solo inventati</option>
+    </select>
+  </label>
+  <label>Preset <select id="preset"></select></label>
+  <span id="avanzamento"></span>
+</header>
+
+<main>
+  <p id="errore" hidden></p>
+  <div id="vuoto" class="vuoto" hidden></div>
+  <section id="vista" hidden>
+    <div class="immagini">
+      <figure><img id="img-originale" alt="Foto originale"><figcaption>Originale</figcaption></figure>
+      <figure><img id="img-risultato" alt="Risultato"><figcaption id="didascalia-risultato">Risultato</figcaption></figure>
+    </div>
+    <div id="tentativi" class="tentativi"></div>
+
+    <div class="pannello">
+      <div class="scheda">
+        <dl>
+          <dt>Foto</dt><dd id="i-foto"></dd>
+          <dt>Stanza</dt><dd id="i-stanza"></dd>
+          <dt>Preset</dt><dd id="i-preset"></dd>
+          <dt>Modello</dt><dd id="i-modello"></dd>
+          <dt>Controllo automatico</dt><dd id="i-esito"></dd>
+          <dt>Struttura</dt><dd id="i-struttura"></dd>
+          <dt>Giudice AI</dt><dd id="i-giudice"></dd>
+          <dt>Tentativi · costo</dt><dd id="i-costo"></dd>
+        </dl>
+      </div>
+      <div class="scheda voti">
+        <button class="ok" data-voto="ok">OK, pubblicabile <kbd>1</kbd></button>
+        <button class="rifare" data-voto="rifare">Da rifare (brutta o poco migliorata) <kbd>2</kbd></button>
+        <button class="inventato" data-voto="inventato">Ha inventato o tolto qualcosa <kbd>3</kbd></button>
+        <input id="nota" type="text" maxlength="500" placeholder="Nota (facoltativa), poi scegli un voto">
+        <div class="attuale" id="voto-attuale"></div>
+        <div class="navigazione">
+          <button id="precedente">← Precedente</button>
+          <button id="successivo">Successivo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const NOMI_VOTO = { ok: 'OK', rifare: 'Da rifare', inventato: 'Ha inventato qualcosa' };
+const stato = { esperimento: '', risultati: [], valutazioni: {}, nomiPreset: {}, lista: [], indice: 0, file: null };
+
+function mostraErrore(testo) {
+  $('errore').hidden = !testo;
+  $('errore').textContent = testo || '';
+}
+
+async function chiedi(url, opzioni) {
+  const res = await fetch(url, opzioni);
+  const dati = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(dati.errore || `Errore ${res.status}`);
+  return dati;
+}
+
+async function caricaEsperimenti() {
+  const nomi = await chiedi('/api/esperimenti');
+  const sel = $('esperimento');
+  sel.replaceChildren(...nomi.map((n) => new Option(n, n)));
+  if (!nomi.length) {
+    $('vuoto').hidden = false;
+    $('vuoto').textContent = 'Nessun esperimento. Lancia prima: npm run banco';
+    return;
+  }
+  stato.esperimento = nomi[0];
+  await caricaRisultati();
+}
+
+async function caricaRisultati() {
+  const dati = await chiedi(`/api/risultati?esperimento=${encodeURIComponent(stato.esperimento)}`);
+  stato.risultati = dati.risultati;
+  stato.valutazioni = dati.valutazioni;
+  stato.nomiPreset = dati.nomiPreset;
+  const presetPresenti = [...new Set(dati.risultati.map((r) => r.preset))];
+  $('preset').replaceChildren(new Option('Tutti', 'tutti'), ...presetPresenti.map((p) => new Option(dati.nomiPreset[p] || p, p)));
+  filtra(0);
+}
+
+function filtra(indice) {
+  const filtro = $('filtro').value;
+  const preset = $('preset').value || 'tutti';
+  stato.lista = stato.risultati.filter((r) => {
+    if (preset !== 'tutti' && r.preset !== preset) return false;
+    const v = stato.valutazioni[r.id];
+    if (filtro === 'tutti') return true;
+    if (filtro === 'da-valutare') return !v;
+    return v && v.voto === filtro;
+  });
+  stato.indice = Math.max(0, Math.min(indice, stato.lista.length - 1));
+  mostra();
+}
+
+function urlOutput(file) {
+  return `/output?esperimento=${encodeURIComponent(stato.esperimento)}&file=${encodeURIComponent(file)}`;
+}
+
+function mostra() {
+  const valutati = stato.risultati.filter((r) => stato.valutazioni[r.id]).length;
+  $('avanzamento').textContent = `${valutati} / ${stato.risultati.length} valutati`;
+  const r = stato.lista[stato.indice];
+  $('vista').hidden = !r;
+  $('vuoto').hidden = Boolean(r);
+  if (!r) {
+    $('vuoto').textContent = stato.risultati.length ? 'Niente da mostrare con questi filtri. Tutto valutato?' : 'Questo esperimento non ha ancora risultati.';
+    return;
+  }
+  stato.file = r.fileFinale || null;
+
+  $('img-originale').src = `/originale?esperimento=${encodeURIComponent(stato.esperimento)}&file=${encodeURIComponent(r.foto)}`;
+  mostraTentativo(r);
+
+  $('i-foto').textContent = `${r.foto}  (${stato.indice + 1} di ${stato.lista.length})`;
+  $('i-stanza').textContent = r.stanza === 'auto' ? 'riconosciuta dal modello' : r.stanza;
+  $('i-preset').textContent = stato.nomiPreset[r.preset] || r.preset;
+  const etichetta = document.createElement('span');
+  etichetta.className = `etichetta ${r.modalita}`;
+  etichetta.textContent = r.modalita === 'fedele' ? 'miglioramento fedele' : 'visualizzazione virtuale';
+  $('i-preset').append(etichetta);
+  $('i-modello').textContent = `${r.modello} · canale ${r.canale}`;
+
+  const costo = r.tentativi.reduce((s, t) => s + (t.costoUsd || 0), 0);
+  $('i-costo').textContent = `${r.tentativi.filter((t) => t.numero > 0).length} · ${costo.toFixed(3)} $`;
+
+  const v = stato.valutazioni[r.id];
+  document.querySelectorAll('.voti button[data-voto]').forEach((b) => b.classList.toggle('scelto', Boolean(v && v.voto === b.dataset.voto)));
+  $('voto-attuale').textContent = v ? `Valutazione attuale: ${NOMI_VOTO[v.voto]}${v.nota ? ` · "${v.nota}"` : ''}` : 'Non ancora valutata';
+  $('nota').value = v && v.nota ? v.nota : '';
+}
+
+function mostraTentativo(r) {
+  const t = r.tentativi.find((x) => x.file === stato.file) || r.tentativi[r.tentativi.length - 1] || {};
+  if (stato.file) {
+    $('img-risultato').src = urlOutput(stato.file);
+  } else {
+    $('img-risultato').removeAttribute('src');
+  }
+  $('didascalia-risultato').textContent = t.numero ? `Risultato · tentativo ${t.numero}` : 'Nessun risultato';
+
+  const esito = $('i-esito');
+  esito.replaceChildren();
+  const s = document.createElement('span');
+  if (t.errore) {
+    s.className = 'esito-no';
+    s.textContent = `Errore: ${t.errore}`;
+  } else {
+    s.className = t.superato ? 'esito-si' : 'esito-no';
+    s.textContent = t.superato ? 'Superato' : `Scartato · ${t.motivoScarto || ''}`;
+  }
+  esito.append(s);
+  const pc = (x) => `${Math.round(x * 100)}%`;
+  $('i-struttura').textContent = t.contorniNuovi !== undefined
+    ? `contorni nuovi ${pc(t.contorniNuovi)} · spariti ${pc(t.contorniSpariti)} · somiglianza ${pc(t.punteggioStruttura)}`
+    : '–';
+  $('i-giudice').textContent = t.giudizio ? `${t.giudizio.fuoriRegole ? 'Fuori regole' : 'Nelle regole'} · ${t.giudizio.motivo}` : 'non usato';
+
+  const contenitore = $('tentativi');
+  const conFile = r.tentativi.filter((x) => x.file);
+  contenitore.replaceChildren(...(conFile.length > 1 ? conFile.map((x) => {
+    const b = document.createElement('button');
+    b.className = `tentativo${x.file === stato.file ? ' attivo' : ''}`;
+    const img = document.createElement('img');
+    img.src = urlOutput(x.file);
+    img.alt = `Tentativo ${x.numero}`;
+    const testo = document.createElement('div');
+    testo.textContent = `T${x.numero} · ${x.superato ? 'superato' : 'scartato'} · nuovi ${x.contorniNuovi !== undefined ? Math.round(x.contorniNuovi * 100) + '%' : '–'}`;
+    b.append(img, testo);
+    b.onclick = () => { stato.file = x.file; mostraTentativo(r); };
+    return b;
+  }) : []));
+}
+
+async function vota(voto) {
+  const r = stato.lista[stato.indice];
+  if (!r) return;
+  try {
+    const v = await chiedi('/api/valutazione', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ esperimento: stato.esperimento, id: r.id, voto, nota: $('nota').value }),
+    });
+    stato.valutazioni[r.id] = v;
+    mostraErrore('');
+    // Con il filtro "Da valutare" la foto esce dalla lista: si resta sullo stesso indice, che ora è la successiva.
+    filtra($('filtro').value === 'da-valutare' ? stato.indice : stato.indice + 1);
+  } catch (e) {
+    mostraErrore(`Voto non salvato: ${e.message}`);
+  }
+}
+
+document.querySelectorAll('.voti button[data-voto]').forEach((b) => { b.onclick = () => vota(b.dataset.voto); });
+$('precedente').onclick = () => { if (stato.indice > 0) { stato.indice--; mostra(); } };
+$('successivo').onclick = () => { if (stato.indice < stato.lista.length - 1) { stato.indice++; mostra(); } };
+$('filtro').onchange = () => filtra(0);
+$('preset').onchange = () => filtra(0);
+$('esperimento').onchange = async (e) => { stato.esperimento = e.target.value; await caricaRisultati().catch((err) => mostraErrore(err.message)); };
+
+document.addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+  if (e.key === '1') vota('ok');
+  else if (e.key === '2') vota('rifare');
+  else if (e.key === '3') vota('inventato');
+  else if (e.key === 'ArrowLeft') $('precedente').click();
+  else if (e.key === 'ArrowRight') $('successivo').click();
+});
+
+caricaEsperimenti().catch((e) => mostraErrore(e.message));
+</script>
+</body>
+</html>

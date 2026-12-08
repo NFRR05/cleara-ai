@@ -1,0 +1,10 @@
+{
+  "id": "atmosfera-estiva",
+  "nome": "Atmosfera estiva",
+  "modalita": "fedele",
+  "crediti": 1,
+  "descrizione": "Stagione fedele: luce chiara e fresca da giornata estiva, senza aggiungere nulla.",
+  "istruzioni": "Adjust only color grading and light to a bright, fresh summer mood: clean daylight, slightly cooler neutral whites, lively but natural colors. Do not add flowers, plants, outdoor furniture, sun loungers or any other object.",
+  "maxContorniNuovi": 0.2,
+  "maxContorniSpariti": 0.45
+}
